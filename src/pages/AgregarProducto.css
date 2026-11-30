@@ -1,0 +1,74 @@
+
+/* Fondo del formulario */
+.agregar-producto-content {
+  --background: #f5f7fa;
+}
+
+/* Título y descripción */
+.agregar-producto-content h2 {
+  color: #17365c;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 12px 4px 8px;
+}
+
+.agregar-producto-content > p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 4px 22px;
+}
+
+/* Campos del formulario */
+.agregar-producto-content ion-item {
+  --background: #ffffff;
+  --color: #17365c;
+  --border-color: transparent;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+
+  margin-bottom: 14px;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 40, 90, 0.04);
+}
+
+/* Entradas de texto */
+.agregar-producto-content ion-input,
+.agregar-producto-content ion-textarea {
+  --color: #17365c;
+  --placeholder-color: #94a3b8;
+  font-size: 15px;
+  min-height: 55px;
+}
+
+/* Texto informativo */
+.agregar-producto-content ion-text p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 20px 4px;
+}
+
+/* Botón guardar */
+.agregar-producto-content ion-button {
+  --background: #0b65c2;
+  --border-radius: 12px;
+  --box-shadow: none;
+
+  min-height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+  margin-top: 22px;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 380px) {
+  .agregar-producto-content h2 {
+    font-size: 21px;
+  }
+
+  .agregar-producto-content ion-item {
+    --padding-start: 12px;
+    --inner-padding-end: 12px;
+  }
+}

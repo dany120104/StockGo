@@ -1,0 +1,72 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/dist
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+/.nx
+/.nx/cache
+/.vscode/*
+!/.vscode/extensions.json
+.idea
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Optional eslint cache
+.eslintcache
+
+.env.original.local
+
+# Otras variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos generados por Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.cxx/
+
+# Archivos de instalacion
+*.apk
+*.aab
+
+# Archivos temporales
+*.log
+# Configuraciones anteriores de Git
+.git-vinculo-anterior
+
+# Diagnosticos de sensores
+sensores.txt
+
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Archivos generados por Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Archivos compilados
+*.apk
+*.aab

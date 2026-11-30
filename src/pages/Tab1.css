@@ -1,0 +1,124 @@
+
+/* Fondo principal */
+.dashboard-content {
+  --background: #f5f7fa;
+}
+
+/* Bienvenida */
+.dashboard-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 4px 20px;
+}
+
+.dashboard-welcome h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #17365c;
+  margin: 0;
+}
+
+.dashboard-welcome p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.dashboard-welcome ion-icon {
+  font-size: 26px;
+  color: #164a87;
+}
+
+/* Banner de StockGo */
+.dashboard-banner {
+  background: linear-gradient(135deg, #073b78, #1265b5);
+  border-radius: 18px;
+  padding: 25px 20px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.dashboard-banner h2 {
+  font-size: 29px;
+  font-weight: 800;
+  margin: 0;
+  color: white;
+}
+
+.dashboard-banner h2 span {
+  color: #28c98b;
+}
+
+.dashboard-banner p {
+  font-size: 13px;
+  margin: 8px 0 0;
+  color: #e1edff;
+}
+
+/* Tarjetas de estadísticas */
+.dashboard-card {
+  margin: 4px 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 40, 90, 0.06);
+  background: white;
+}
+
+.dashboard-card ion-card-content {
+  padding: 18px 14px;
+}
+
+.dashboard-card ion-icon {
+  font-size: 27px;
+  color: #1265b5;
+  margin-bottom: 10px;
+}
+
+.dashboard-card h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #17365c;
+  margin: 0;
+}
+
+.dashboard-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+/* Títulos de secciones */
+.dashboard-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #17365c;
+  margin: 24px 4px 14px;
+}
+
+/* Botones */
+.dashboard-content ion-button {
+  --border-radius: 12px;
+  min-height: 48px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 380px) {
+  .dashboard-welcome h2 {
+    font-size: 19px;
+  }
+
+  .dashboard-card ion-card-content {
+    padding: 15px 10px;
+  }
+
+  .dashboard-card h2 {
+    font-size: 25px;
+  }
+
+  .dashboard-card p {
+    font-size: 12px;
+  }
+}

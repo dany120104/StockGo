@@ -1,0 +1,153 @@
+
+/* Fondo principal */
+.movimientos-content {
+  --background: #f5f7fa;
+}
+
+/* Título */
+.movimientos-content h2 {
+  color: #17365c;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 12px 4px 8px;
+}
+
+.movimientos-content > p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 4px 24px;
+}
+
+/* Selector de entrada o salida */
+.movimientos-content ion-segment {
+  --background: #e8eef7;
+  background: #e8eef7;
+  border-radius: 14px;
+  padding: 5px;
+  margin-bottom: 22px;
+}
+
+.movimientos-content ion-segment-button {
+  --color: #64748b;
+  --color-checked: #164a87;
+  --indicator-color: #ffffff;
+  --border-radius: 10px;
+  min-height: 46px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+/* Campos del formulario */
+.movimientos-content ion-item {
+  --background: #ffffff;
+  --color: #17365c;
+  --border-color: transparent;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+
+  margin-bottom: 15px;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 40, 90, 0.04);
+}
+
+/* Inputs */
+.movimientos-content ion-input,
+.movimientos-content ion-select,
+.movimientos-content ion-textarea {
+  --color: #17365c;
+  --placeholder-color: #94a3b8;
+  font-size: 15px;
+  min-height: 55px;
+}
+
+/* Botón de registro */
+.movimientos-content ion-button {
+  --background: #0b65c2;
+  --border-radius: 12px;
+  --box-shadow: none;
+
+  min-height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+  margin-top: 22px;
+}
+
+/* Mensajes de resultado */
+.movimientos-content ion-text p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 15px 4px;
+}
+
+/* Adaptación para celulares pequeños */
+@media (max-width: 380px) {
+  .movimientos-content h2 {
+    font-size: 21px;
+  }
+
+  .movimientos-content ion-item {
+    --padding-start: 12px;
+    --inner-padding-end: 12px;
+  }
+}
+
+/* Historial de movimientos */
+.movimientos-historial-titulo {
+  margin: 30px 4px 18px;
+  color: #17365c;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.movimientos-historial-mensaje {
+  text-align: center;
+  color: #64748b;
+  padding: 25px 10px;
+}
+
+.movimiento-card {
+  background: #ffffff;
+  border-radius: 15px;
+  margin: 12px 0;
+  box-shadow: 0 4px 14px rgba(0, 40, 90, 0.06);
+}
+
+.movimiento-card ion-card-content {
+  padding: 18px;
+}
+
+.movimiento-card-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.movimiento-card h3 {
+  color: #17365c;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.movimiento-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.movimiento-cantidad {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.movimiento-cantidad.entrada {
+  color: #16a34a;
+}
+
+.movimiento-cantidad.salida {
+  color: #dc2626;
+}

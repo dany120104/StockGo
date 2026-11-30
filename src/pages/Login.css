@@ -1,0 +1,157 @@
+
+/* Fondo principal */
+.login-content {
+  --background: #f5f7fa;
+}
+
+/* Encabezado azul */
+.login-header {
+  background: linear-gradient(160deg, #073b78, #1265b5);
+  min-height: 42%;
+  padding: 65px 24px 65px;
+  text-align: center;
+  color: white;
+  border-radius: 0 0 35px 35px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Logotipo */
+.login-logo {
+  font-size: 75px;
+  color: white;
+  margin-bottom: 15px;
+}
+
+/* Nombre StockGo */
+.login-header h1 {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 0;
+  color: white;
+}
+
+.login-header h1 span {
+  color: #28c98b;
+}
+
+.login-header p {
+  font-size: 14px;
+  margin-top: 12px;
+  color: #e1edff;
+}
+
+/* Formulario */
+.login-form {
+  width: calc(100% - 40px);
+  max-width: 420px;
+  margin: -30px auto 30px;
+  padding: 25px 20px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0, 40, 90, 0.12);
+  position: relative;
+  z-index: 2;
+}
+
+/* Campos */
+.login-input {
+  --background: #f5f8fc;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  --inner-padding-end: 10px;
+  margin-bottom: 16px;
+  border: 1px solid #dce5f0;
+  border-radius: 12px;
+}
+
+.login-input ion-icon {
+  color: #285a91;
+  font-size: 20px;
+}
+
+.login-input ion-input {
+  --color: #17365c;
+  --placeholder-color: #64748b;
+  font-size: 14px;
+}
+
+/* Mostrar contraseña */
+.login-input ion-button {
+  --color: #285a91;
+}
+
+/* Recordar sesión */
+.login-options {
+  margin: 10px 0 22px;
+}
+
+.login-options ion-checkbox {
+  --size: 18px;
+  --checkbox-background-checked: #1265b5;
+  --border-color-checked: #1265b5;
+  color: #344054;
+  font-size: 13px;
+  --border-color: #1265b5;
+ --checkmark-color: white;
+}
+
+/* Botón de acceso */
+.login-button {
+  --background: #0759c5;
+  --background-hover: #06489f;
+  --border-radius: 12px;
+  --box-shadow: none;
+  height: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.login-button::part(native) {
+  border-radius: 12px;
+}
+
+/* Recuperar contraseña */
+.login-recovery {
+  margin-top: 23px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0759c5;
+}
+
+/* Aviso de seguridad */
+.login-notice {
+  margin-top: 28px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: #7b8797;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 380px) {
+  .login-header {
+    padding-top: 40px;
+    padding-bottom: 55px;
+  }
+
+  .login-header h1 {
+    font-size: 34px;
+  }
+
+  .login-form {
+    width: calc(100% - 24px);
+    padding: 20px 15px;
+  }
+}
+.login-error {
+  color: #d62828;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 12px;
+}
