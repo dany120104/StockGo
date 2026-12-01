@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 import {
   IonPage,
@@ -22,7 +22,10 @@ import {
 
 import './AgregarProducto.css';
 import { supabase } from '../lib/supabase';
-import { useNavigate } from 'react-router-dom';
+import {
+  useNavigate,
+  useLocation
+} from 'react-router-dom';
 
 // Datos de una categoría
 interface Categoria {
@@ -39,6 +42,7 @@ interface Marca {
 
 const AgregarProducto: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [guardando, setGuardando] = useState(false);
   const [mensajeError, setMensajeError] = useState('');
@@ -51,6 +55,25 @@ const AgregarProducto: React.FC = () => {
   const [precioVenta, setPrecioVenta] = useState('');
   const [cantidad, setCantidad] = useState('');
   const [stockMinimo, setStockMinimo] = useState('5');
+
+// Rellenar automáticamente el código escaneado
+useEffect(() => {
+
+  if (location.pathname === '/tabs/agregar-producto') {
+
+    const parametros = new URLSearchParams(
+      location.search
+    );
+
+    const codigoEscaneado = parametros.get(
+      'codigo_barras'
+    );
+
+    setCodigoBarras(codigoEscaneado ?? '');
+
+  }
+
+}, [location.pathname, location.search]);
 
   // NUEVO: Categorías y marcas
   const [categorias, setCategorias] = useState<Categoria[]>([]);

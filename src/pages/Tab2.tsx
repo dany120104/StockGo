@@ -250,7 +250,10 @@ const Tab2: React.FC = () => {
   // BUSCAR POR CÓDIGO DE BARRAS
   // ========================================
 
-  const buscarPorCodigo = async (codigo: string) => {
+  const buscarPorCodigo = async (
+  codigo: string,
+  desdeEscaner: boolean = false
+) => {
 
     const codigoLimpio = codigo.trim();
 
@@ -297,10 +300,21 @@ const Tab2: React.FC = () => {
 
       if (!data || data.length === 0) {
 
-        setCodigoNoEncontrado(codigoLimpio);
+  if (desdeEscaner) {
 
-        return;
-      }
+    navigate(
+      '/tabs/agregar-producto?codigo_barras=' +
+      encodeURIComponent(codigoLimpio)
+    );
+
+  } else {
+
+    setCodigoNoEncontrado(codigoLimpio);
+
+  }
+
+  return;
+}
 
       if (data.length > 1) {
 
@@ -380,7 +394,7 @@ const Tab2: React.FC = () => {
 
             setCodigoManual(codigo);
 
-            await buscarPorCodigo(codigo);
+            await buscarPorCodigo(codigo, true);
           }
 
         } finally {
