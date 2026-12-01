@@ -10,12 +10,14 @@ import {
   IonInput,
   IonTextarea,
   IonButton,
+  IonIcon,
+  useIonAlert,
   IonSpinner,
   IonCard,
   IonCardContent,
   useIonViewWillEnter
 } from '@ionic/react';
-
+import { trashOutline } from 'ionicons/icons';
 import { useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
@@ -34,10 +36,14 @@ const EditarProducto: React.FC = () => {
   const [cargando, setCargando] = useState(true);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState('');
+  const [eliminando, setEliminando] = useState(false);
+const [productoCargado, setProductoCargado] = useState(false);
+const [presentAlert] = useIonAlert();
 
   // Obtener la información del producto
   const cargarProducto = async () => {
     setCargando(true);
+    setProductoCargado(false);
     setError('');
 
     const { data, error: errorConsulta } = await supabase
@@ -64,6 +70,7 @@ const EditarProducto: React.FC = () => {
       setPrecioVenta(String(data.precio_venta));
       setStockMinimo(String(data.stock_minimo));
       setCantidad(data.cantidad);
+      setProductoCargado(true);
     }
 
     setCargando(false);
@@ -73,6 +80,70 @@ const EditarProducto: React.FC = () => {
   useIonViewWillEnter(() => {
     cargarProducto();
   });
+
+  // Eliminar producto de Supabase
+const eliminarProducto = async () => {
+  if (!id || eliminando || guardando || !productoCargado) {
+    return;
+  }
+
+  setEliminando(true);
+  setError('');
+
+  try {
+    const { data, error: errorEliminar } = await supabase
+      .from('productos')
+      .delete()
+      .eq('id', id)
+      .select('id');
+
+    if (errorEliminar) {
+      throw errorEliminar;
+    }
+
+    if (!data || data.length === 0) {
+      setError('No se pudo eliminar el producto.');
+      return;
+    }
+
+    navigate('/tabs/tab2', { replace: true });
+
+  } catch (err: any) {
+    console.error(err);
+
+    if (err.code === '23503') {
+      setError(
+        'No puedes eliminar este producto porque tiene movimientos registrados.'
+      );
+    } else {
+      setError('Ocurrió un error al eliminar el producto.');
+    }
+
+  } finally {
+    setEliminando(false);
+  }
+};
+
+// Confirmar antes de eliminar
+const confirmarEliminacion = () => {
+  presentAlert({
+    header: 'Eliminar producto',
+    message: '¿Estás seguro de eliminar este producto? Esta acción no se puede deshacer.',
+    buttons: [
+      {
+        text: 'Cancelar',
+        role: 'cancel'
+      },
+      {
+        text: 'Eliminar',
+        role: 'destructive',
+        handler: () => {
+          void eliminarProducto();
+        }
+      }
+    ]
+  });
+};
 
   // Guardar los cambios
   const guardarCambios = async () => {
@@ -259,9 +330,9 @@ const EditarProducto: React.FC = () => {
               </p>
             )}
 
-            <IonButton
+                       <IonButton
               expand="block"
-              disabled={guardando}
+              disabled={guardando || eliminando || !productoCargado}
               onClick={guardarCambios}
             >
               {guardando ? 'Guardando...' : 'Guardar cambios'}
@@ -269,9 +340,20 @@ const EditarProducto: React.FC = () => {
 
             <IonButton
               expand="block"
+              color="danger"
+              disabled={guardando || eliminando || !productoCargado}
+              onClick={confirmarEliminacion}
+            >
+              <IonIcon slot="start" icon={trashOutline} />
+
+              {eliminando ? 'Eliminando...' : 'Eliminar producto'}
+            </IonButton>
+
+            <IonButton
+              expand="block"
               fill="outline"
               color="medium"
-              disabled={guardando}
+              disabled={guardando || eliminando}
               onClick={() => navigate('/tabs/tab2')}
             >
               Cancelar
