@@ -469,7 +469,7 @@ const Tab2: React.FC = () => {
 
       setCodigoManual(codigo);
 
-      await buscarPorCodigo(codigo);
+await buscarPorCodigo(codigo, true);
 
     } catch (err) {
 
